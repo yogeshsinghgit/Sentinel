@@ -1,0 +1,20 @@
+[project]
+name = "sentinel"
+version = "0.1.0"
+description = "Sentinel - Policy-driven Authorization Service"
+readme = "README.md"
+requires-python = ">=3.9"
+
+
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "python-jose>=3.3.0",
+    "passlib[bcrypt]>=1.7.4",
+    "motor>=3.3.2",
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "loguru>=0.7.2",
+    "python-multipart>=0.0.9"
+]
+
