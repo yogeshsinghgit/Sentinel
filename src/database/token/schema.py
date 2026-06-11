@@ -4,7 +4,7 @@ from typing import Optional
 
 
 class TokenMetadata(BaseModel):
-    jti: str
+    jti: str # jwt id
     token_type: str  # access | refresh
     user_id: str
     expires_at: datetime

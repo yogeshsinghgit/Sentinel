@@ -56,6 +56,7 @@ async def get_current_user(
     # --------------------------------------------------
     # 4. Introspect token
     # --------------------------------------------------
+    # (Check the server-side token registry and tell me whether this token is still active.)
     introspection = await introspect_token(jti)
     if not introspection.active:
         logger.warning(f"Token revoked jti={jti}")
