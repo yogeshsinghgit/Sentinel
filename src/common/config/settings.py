@@ -12,10 +12,16 @@ class Settings(BaseSettings):
     mongo_uri: str
     mongo_db: str = "sentinel"
 
+    # Redis
+    redis_host: str = "localhost"
+    redis_port: int = 6379
+    redis_db: int = 0
+
     host: str
     port: int
     debug: bool
     log_level: str
+
 
     # JWT
     jwt_issuer: str = "sentinel-auth"

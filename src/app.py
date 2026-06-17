@@ -5,6 +5,7 @@ from loguru import logger
 
 from src.common.config.settings import get_settings
 from src.database.db_client import MongoClientManager
+from src.redis_service.redis_client import RedisClientManager
 
 # Routers (only health for Phase 1)
 from src.domains.health_check.routes import router as health_check_router
@@ -44,6 +45,13 @@ async def lifespan(app: FastAPI):
             logger.success("✓ MongoDB connection closed")
         except Exception as e:
             logger.exception(f"Failed to close MongoDB connection: {e}")
+
+        try:
+            await RedisClientManager.close()
+            logger.success("✓ Redis connection closed")
+        except Exception as e:
+            logger.exception(f"Failed to close Redis connection: {e}")
+
 
         # Placeholder for future background job shutdown
         if background_tasks:
