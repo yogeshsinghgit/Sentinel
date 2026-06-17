@@ -1,5 +1,6 @@
 from fastapi import APIRouter
-from datetime import datetime
+from loguru import logger
+from datetime import datetime, timezone
 from src.common.config.settings import get_settings
 
 settings = get_settings()
@@ -21,5 +22,12 @@ async def health_check():
     return {
         "status": "healthy",
         "service": settings.app_name,
-        "timestamp": datetime.now(UTC)
+        "timestamp": datetime.now(timezone.utc)
     }
+
+
+# Add mongodb health check router
+
+# Add redis health check router
+
+# Add celery and RabbitMQ health check router

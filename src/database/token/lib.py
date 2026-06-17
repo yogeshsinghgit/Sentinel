@@ -33,3 +33,14 @@ class TokenRepository:
         except Exception as e:
             logger.exception("Token introspection failed")
             raise
+
+    @classmethod
+    async def create(cls, token_meta: TokenMetadata) -> TokenMetadata:
+        try:
+            await cls._collection().insert_one(token_meta.model_dump())
+            logger.info(f"Token metadata recorded jti={token_meta.jti}")
+            return token_meta
+        except Exception as e:
+            logger.exception("Failed to insert token metadata")
+            raise
+

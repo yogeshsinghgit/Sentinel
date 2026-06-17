@@ -41,3 +41,14 @@ class UserSessionRepository:
         except Exception as e:
             logger.exception("Failed to fetch active session")
             raise
+
+    @classmethod
+    async def create(cls, session: UserSession) -> UserSession:
+        try:
+            await cls._collection().insert_one(session.model_dump())
+            logger.info(f"User session created user={session.user_id} jti={session.access_token_jti}")
+            return session
+        except Exception as e:
+            logger.exception("Failed to create user session")
+            raise
+

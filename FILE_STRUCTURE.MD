@@ -1,28 +1,47 @@
 sentinel/
-├── Dockerfile
-├── docker-compose.yml
 ├── pyproject.toml
-├── nginx.conf
+├── .env
 ├── src/
 │   ├── app.py
 │   ├── common/
 │   │   ├── config/
-│   │   ├── dependencies/
-│   │   └── utils/
+│   │   │   ├── constants.py
+│   │   │   └── settings.py
+│   │   └── dependencies/
+│   │       └── auth.py
 │   ├── database/
 │   │   ├── db_client.py
 │   │   ├── setup_indexes.py
-│   │   ├── rbac/
+│   │   ├── auth_credential/
+│   │   │   ├── lib.py
+│   │   │   └── schema.py
+│   │   ├── clients/
+│   │   │   ├── lib.py
+│   │   │   └── schema.py
+│   │   ├── token/
+│   │   │   ├── lib.py
+│   │   │   └── schema.py
 │   │   ├── user/
-│   │   ├── user_session/
-│   │   └── token/
+│   │   │   ├── lib.py
+│   │   │   └── schema.py
+│   │   └── user_session/
+│   │       ├── lib.py
+│   │       └── schema.py
 │   ├── domains/
 │   │   ├── authentication/
-│   │   ├── rbac/
-│   │   ├── pdp/
-│   │   ├── users/
-│   │   └── health_check/
-│   ├── integrations/
-│   ├── jobs/
-│   └── tools/
-└── tests/
+│   │   │   ├── routes.py
+│   │   │   ├── service.py
+│   │   │   └── utils/
+│   │   │       ├── jwt_utils.py
+│   │   │       └── password.py
+│   │   ├── clients_management/
+│   │   │   └── clients/
+│   │   │       └── routes.py
+│   │   ├── health_check/
+│   │   │   └── routes.py
+│   │   └── otp/
+│   │       ├── models.py
+│   │       ├── routes.py
+│   │       └── templates/
+│   │           └── email_verification.html
+│   └── redis_service/

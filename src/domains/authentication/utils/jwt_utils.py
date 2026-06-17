@@ -1,4 +1,6 @@
+from __future__ import annotations
 from datetime import datetime, timedelta, timezone
+from typing import Optional
 from jose import jwt, JWTError
 from uuid import uuid4
 from loguru import logger
@@ -7,7 +9,7 @@ from src.common.config.settings import get_settings
 settings = get_settings()
 
 
-def create_access_token(subject: str, roles: list[str], tenant_id: str | None):
+def create_access_token(subject: str, roles: list[str], tenant_id: Optional[str]):
     jti = str(uuid4())
     now = datetime.now(tz=timezone.utc)
 

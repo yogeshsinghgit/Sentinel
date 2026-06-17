@@ -1,5 +1,6 @@
 from datetime import datetime, timezone
 from loguru import logger
+from typing import Optional
 
 from src.database.db_client import MongoClientManager
 from src.database.auth_credential.schema import PasswordCredential
@@ -38,7 +39,7 @@ class PasswordCredentialRepository:
             logger.exception("Failed to create password credential")
             raise
 
-    async def get_by_user_id(self, user_id: str) -> PasswordCredential | None:
+    async def get_by_user_id(self, user_id: str) -> Optional[PasswordCredential]:
         try:
             data = await self._collection().find_one({"user_id": user_id})
             if not data:

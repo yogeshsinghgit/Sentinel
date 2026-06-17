@@ -12,3 +12,9 @@ class OTPPurpose(str, Enum):
     LOGIN = "login"
     PASSWORD_RESET = "password_reset"
     EMAIL_VERIFICATION = "email_verification"
+
+# subscription
+
+
+
+
